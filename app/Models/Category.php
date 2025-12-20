@@ -19,4 +19,20 @@ class Category extends Model
     protected $casts = [
         'is_active' => 'boolean',
     ];
+
+    /**
+     * Get the products for the category.
+     */
+    public function products()
+    {
+        return $this->hasMany(Product::class);
+    }
+
+    /**
+     * Get the number of products in this category.
+     */
+    public function getProductsCountAttribute()
+    {
+        return $this->products()->count();
+    }
 }

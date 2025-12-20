@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Models\Category;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 
 // Route de base
 Route::get('/', function () {
@@ -36,4 +37,5 @@ Route::get('/contact', function () {
 });
 
 Route::resource('categories', CategoryController::class);
+Route::resource('products', ProductController::class);
 
